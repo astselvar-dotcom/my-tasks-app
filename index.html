@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>مهامي وعاداتي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%D9%85%D9%87%D8%A7%D9%85%D9%8A%20%D9%88%D8%B9%D8%A7%D8%AF%D8%A7%D8%AA%D9%8A%22%2C%22short_name%22%3A%22%D9%85%D9%87%D8%A7%D9%85%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23ffffff%22%2C%22theme_color%22%3A%22%234285f4%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%3E%253Ccircle%20cx%3D'50'%20cy%3D'50'%20r%3D'45'%20fill%3D'%234285f4'%2F%3E%253Ctext%20x%3D'50'%20y%3D'70'%20text-anchor%3D'middle'%20font-size%3D'50'%20fill%3D'white'%3E%E2%9C%93%3C%2Ftext%3E%3C%2Fsvg%3E%22%2C%22sizes%22%3A%22100x100%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #1e293b;
+      --text-secondary: #64748b;
+      --primary: #4285f4;
+      --primary-light: #e8f0fe;
+      --danger: #ef4444;
+      --border: #e2e8f0;
+      --shadow: 0 1px 3px rgba(0,0,0,0.06);
+      --streak-bg: #fef3c7;
+      --streak-text: #b45309;
+    }
+    body.dark {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --primary: #60a5fa;
+      --primary-light: #1e3a5f;
+      --border: #334155;
+      --shadow: 0 1px 3px rgba(0,0,0,0.3);
+      --streak-bg: #78350f;
+      --streak-text: #fef3c7;
+    }
+    body.theme-green {
+      --primary: #10b981;
+      --primary-light: #d1fae5;
+    }
+    body.theme-purple {
+      --primary: #8b5cf6;
+      --primary-light: #ede9fe;
+    }
+    body.theme-rose {
+      --primary: #f43f5e;
+      --primary-light: #ffe4e6;
+    }
+    body.dark.theme-green { --primary: #34d399; --primary-light: #064e3b; }
+    body.dark.theme-purple { --primary: #a78bfa; --primary-light: #2e1065; }
+    body.dark.theme-rose { --primary: #fb7185; --primary-light: #4c0519; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      max-width: 500px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.3s, color 0.3s;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: var(--shadow);
+    }
+    .date-today {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .header-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .icon-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text);
+      padding: 4px;
+      border-radius: 8px;
+      transition: background 0.2s;
+      line-height: 1;
+    }
+    .icon-btn:active { background: var(--primary-light); }
+    .tabs {
+      display: flex;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 14px 0;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-bottom: 3px solid transparent;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .content {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      padding-bottom: 80px;
+    }
+    .empty-state {
+      text-align: center;
+      color: var(--text-secondary);
+      margin-top: 40px;
+      font-size: 1rem;
+    }
+    .item {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.1s;
+      border: 1px solid var(--border);
+    }
+    .item:active { transform: scale(0.99); }
+    .checkbox {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: white;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+    .checkbox.checked {
+      background: var(--primary);
+    }
+    .item-title {
+      flex: 1;
+      font-weight: 500;
+    }
+    .item-title.done {
+      text-decoration: line-through;
+      color: var(--text-secondary);
+    }
+    .streak-badge {
+      background: var(--streak-bg);
+      color: var(--streak-text);
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+    .delete-btn {
+      color: var(--text-secondary);
+      font-size: 1.2rem;
+      cursor: pointer;
+      padding: 4px;
+      opacity: 0.6;
+    }
+    .delete-btn:active { color: var(--danger); opacity: 1; }
+    .fab {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: white;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      font-size: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      cursor: pointer;
+      z-index: 20;
+      border: none;
+      transition: 0.2s;
+    }
+    .fab:active { transform: translateX(-50%) scale(0.95); }
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .modal {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .modal h3 { margin-bottom: 16px; }
+    .input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 1rem;
+      background: var(--bg);
+      color: var(--text);
+      margin-bottom: 16px;
+      outline: none;
+    }
+    .day-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .day-chip {
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: 0.2s;
+      color: var(--text);
+    }
+    .day-chip.selected {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+    .btn {
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      border: none;
+      font-size: 0.95rem;
+    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-ghost { background: transparent; color: var(--text); }
+    .theme-picker {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .theme-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .theme-dot.active { border-color: var(--text); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h2 style="font-size:1.2rem;">📋 مهامي</h2>
+      <div class="date-today" id="todayDate"></div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeToggle" title="الوضع الليلي">🌙</button>
+      <button class="icon-btn" id="settingsBtn" title="الثيمات">🎨</button>
+    </div>
+  </header>
+  <div class="tabs">
+    <div class="tab active" data-tab="tasks">✅ مهام</div>
+    <div class="tab" data-tab="habits">🔥 عادات</div>
+  </div>
+  <div class="content" id="content"></div>
+  <button class="fab" id="addBtn">+</button>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <h3 id="modalTitle">إضافة مهمة</h3>
+      <input class="input" id="itemInput" placeholder="اكتب العنوان..." autocomplete="off">
+      <div style="margin-bottom:8px; font-weight:600;">الأيام في الأسبوع:</div>
+      <div class="day-selector" id="daySelector"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="cancelModal">إلغاء</button>
+        <button class="btn btn-primary" id="saveModal">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="themeModalOverlay">
+    <div class="modal">
+      <h3>اختيار الثيم</h3>
+      <div class="theme-picker">
+        <div class="theme-dot active" data-theme="default" style="background:#4285f4;"></div>
+        <div class="theme-dot" data-theme="green" style="background:#10b981;"></div>
+        <div class="theme-dot" data-theme="purple" style="background:#8b5cf6;"></div>
+        <div class="theme-dot" data-theme="rose" style="background:#f43f5e;"></div>
+      </div>
+      <div class="modal-actions" style="margin-top:16px;">
+        <button class="btn btn-primary" id="closeThemeModal">تم</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'tasks_habits_data';
+    const SETTINGS_KEY = 'tasks_habits_settings';
+    let items = [];
+    let settings = { dark: false, theme: 'default' };
+    let currentTab = 'tasks';
+    let editingId = null;
+    let editingType = 'task';
+
+    const dayNames = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+
+    function loadData() {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (stored) { try { items = JSON.parse(stored); } catch(e){ items = []; } }
+      const storedSettings = localStorage.getItem(SETTINGS_KEY);
+      if (storedSettings) { try { settings = JSON.parse(storedSettings); } catch(e){} }
+      applySettings();
+    }
+    function saveData() { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); }
+    function saveSettings() { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); }
+
+    function applySettings() {
+      if (settings.dark) document.body.classList.add('dark');
+      else document.body.classList.remove('dark');
+      document.body.className = document.body.className.replace(/theme-\w+/g, '');
+      if (settings.theme && settings.theme !== 'default') {
+        document.body.classList.add('theme-' + settings.theme);
+      }
+      document.getElementById('themeToggle').textContent = settings.dark ? '☀️' : '🌙';
+      document.querySelectorAll('.theme-dot').forEach(d => d.classList.remove('active'));
+      const activeDot = document.querySelector(`.theme-dot[data-theme="${settings.theme.theme}"]}"]`);
+     `);
+      if ( if (activeDotactiveDot) active) activeDot.classListDot.classList.add('.add('activeactive');
+   ');
+    }
+
+    function }
+
+    function getToday getTodayString()String() {
+      {
+      const d const d = new = new Date Date();
+      return();
+      return d.to d.toISOStringISOString().slice().slice(0(0,,1010);
+   );
+    }
+    }
+    function get function getDayIndexDayIndex(dateStr(dateStr) {) { return new return new Date(date Date(dateStr).Str).getDaygetDay();(); }
+
+    function }
+
+    function calcStre calcStreak(itemak(item)) {
+      if (!item {
+      if (!item.days.days || item || item.days.days.length ===.length === 0 0) return) return 0 0;
+     ;
+      const today const today = new = new Date(get Date(getTodayStringTodayString());
+     ());
+      let streak let streak =  = 00;
+      let;
+      let current = current = new Date new Date(today(today);
+     );
+      while ( while (true)true) {
+        {
+        const date const dateStr =Str = current.to current.toISOString().slice(0ISOString().slice(0,10,10);
+       );
+        const day const dayIdx =Idx = current.get current.getDayDay();
+        if();
+        if (item (item.days.days.includes(.includes(dayIdxdayIdx)))) {
+          if {
+          if (item (item.completed.completedDates &&Dates && item.com item.completedDatespletedDates.includes(date.includes(dateStr))Str)) streak streak++;
+          else++;
+          else break break;
+       ;
+        }
+        current }
+        current.setDate.setDate(current.get(current.getDate()Date() -  - 11);
+        if);
+        if (stre (streak >ak > 100 1000)0) break break;
+     ;
+      }
+      return }
+      return streak;
+    }
+
+    function isS streak;
+    }
+
+    function isScheduledTodaycheduledToday(item)(item) {
+      {
+      const today const todayIdx =Idx = new Date new Date().get().getDayDay();
+      return item.d();
+      return item.days &&ays && item.d item.days.includesays.includes(today(todayIdxIdx);
+   );
+    }
+
+    function }
+
+    function getVisible getVisibleItems(typeItems(type)) {
+      return {
+      return items.filter items.filter(item =>(item => item.type item.type === type === type && is && isScheduledScheduledToday(itemToday(item));
+   ));
+    }
+
+    function toggleComplete(id }
+
+    function toggleComplete(id)) {
+      const item = items.find {
+      const item = items.find(i =>(i => i.id i.id === id === id);
+     );
+      if if (! (!item)item) return return;
+      if;
+      if (!item (!item.completed.completedDates)Dates) item.com item.completedDatespletedDates = = [];
+      const [];
+      const today = today = getToday getTodayStringString();
+      const();
+      const idx = idx = item.completedDates item.completedDates.indexOf(t.indexOf(todayoday);
+      if);
+      if (idx (idx > - > -1)1) item.com item.completedDatespletedDates.splice.splice(idx,(idx, 1 1);
+     );
+      else item else item.completed.completedDatesDates.push.push(today(today);
+);
+           saveData saveData();
+     ();
+      render render();
+   ();
+    }
+
+    function }
+
+    function deleteItem deleteItem(id)(id) {
+ {
+           if (confirm if (confirm('('متأمتأكد منكد من حذ حذف هذاف هذا العنصر العنصر؟'))؟')) {
+        {
+        items = items = items.filter items.filter(i =>(i => i.id i.id !== id !== id);
+       );
+        saveData saveData();
+       ();
+        render render();
+     ();
+      }
+    }
+    }
+
+    function }
+
+    function openModal openModal(type,(type, editItem editItem = null = null)) {
+ {
+      editing      editingId =Id = editItem ? editItem ? editItem.id editItem.id : null : null;
+     ;
+      editingType editingType = type = type;
+     ;
+      document.getElementById('modal document.getElementById('modalTitle').Title').textContenttextContent = edit = editItem ?Item ? 'ت 'تعديلعديل' :' : 'إ 'إضافة 'ضافة ' + ( + (type ===type === 'task 'task' ?' ? 'م 'مهمةهمة' :' : 'عادة 'عادة');
+     ');
+      document.getElementById document.getElementById('item('itemInput').Input').value =value = editItem editItem ? edit ? editItem.titleItem.title : : '';
+      const '';
+      const selectedDays selectedDays = edit = editItem ?Item ? editItem editItem.days.days : : [];
+      render [];
+      renderDayCDayChips(selectedDayships(selectedDays);
+     );
+      document.getElementById document.getElementById('modal('modalOverlayOverlay').style').style.display =.display = 'flex';
+ 'flex';
+           document.getElementById document.getElementById('item('itemInput').Input').focusfocus();
+   ();
+    }
+
+    function }
+
+    function closeModal closeModal()() {
+      document {
+      document.getElementById.getElementById('('modalOvermodalOverlay').lay').style.display = 'style.display = 'nonenone';
+      editing';
+      editingId = nullId = null;
+   ;
+    }
+
+    function }
+
+    function renderDay renderDayChipsChips(selected(selectedDays)Days) {
+      {
+      const container const container = document.getElementById('daySelector');
+      container.innerHTML = '';
+      dayNames.forEach((name, idx) => {
+        const chip = document.getElementById('daySelector');
+      container.innerHTML = '';
+      dayNames.forEach((name, idx) => {
+        const chip = document = document.createElement('.createElement('spanspan');
+        chip.className = '');
+        chip.className = 'day-chipday-chip' +' + (selected (selectedDays.includesDays.includes(idx)(idx) ? ' ? ' selected' selected' : ' : '');
+       ');
+        chip.text chip.textContent =Content = name name;
+        chip;
+        chip.dataset.dataset.day =.day = idx idx;
+        chip;
+        chip.addEventListener('.addEventListener('click',click', () => () => chip.classList chip.classList.toggle.toggle('selected('selected'));
+       '));
+        container.appendChild container.appendChild(chip(chip);
+     );
+      });
+    });
+    }
+
+    }
+
+    function get function getSelectedDaysSelectedDays()() {
+      const {
+      const chips = chips = document document.querySelector.querySelectorAll('#All('#daySelectordaySelector .day .day-chip.selected-chip.selected');
+     ');
+      return Array return Array.from(ch.from(chips).ips).map(cmap(c => parseInt => parseInt(c.dat(c.dataset.dayaset.day));
+   ));
+    }
+
+    }
+
+    function save function saveItem()Item() {
+      {
+      const title const title = document = document.getElementById('.getElementById('itemInputitemInput').value.trim();
+      if (!title').value.trim();
+      if (!title) return) return alert(' alert('الرجالرجاء كتاباء كتابة عنوانة عنوان');
+');
+      const days      const days = get = getSelectedDaysSelectedDays();
+     ();
+      if ( if (days.lengthdays.length ===  === 0)0) return alert return alert('اخ('اختر يومتر يومًا واحدًا واحدًا علىًا على الأقل الأقل');
+
+     ');
+
+      if ( if (ededitingitingId)Id) {
+        {
+        const item const item = items = items.find(i.find(i => i => i.id ===.id === editingId editingId);
+       );
+        if ( if (item)item) { { item item.title =.title = title; title; item.d item.days =ays = days; days; }
+      }
+      } else } else {
+ {
+               items.push items.push({
+         ({
+          id: id: Date.now Date.now().toString().toString(),
+         (),
+          type: type: editingType editingType,
+         ,
+          title,
+          days title,
+          days,
+          completedDates,
+          completedDates:: []
+        []
+        });
+      });
+      }
+      saveData }
+      saveData();
+      close();
+      closeModalModal();
+      render();
+      render();
+   ();
+    }
+
+    }
+
+    function render function render()() {
+      const {
+      const content = content = document.getElementById document.getElementById('content('content');
+     ');
+      const visible const visibleItems =Items = getVisible getVisibleItems(currentItems(currentTabTab);
+      document);
+      document.querySelector('..querySelector('.tabstabs .tab .tab.active')..active').classListclassList.remove('active.remove('active');
+      document');
+      document.querySelector(`.querySelector(`.tab.tab[data[data-tab-tab="${current="${currentTab}"]`Tab}"]`).).classclassList.addList.add('active('active');
+     ');
+      document.querySelector document.querySelector('header h2').text('header h2').textContent =Content = currentTab currentTab === ' === 'tasks'tasks' ? ' ? '📋📋 مهام مهامي' : '🔥 عي' : '🔥 عاداتياداتي';
+
+     ';
+
+      if ( if (visibleItemsvisibleItems.length ===.length === 0 0)) {
+        content {
+        content.innerHTML =.innerHTML = `<div `<div class=" class="empty-stateempty-state">لا">لا توجد توجد ${current ${currentTab ===Tab === 'tasks 'tasks' ?' ? 'م 'مهام'هام' : ' : 'عاداتعادات'} ل'} لليومليوم 🎉</ 🎉</div>div>`;
+       `;
+        return return;
+     ;
+      }
+
+      content }
+
+      content.innerHTML =.innerHTML = visibleItems visibleItems.map(item.map(item => => {
+        const {
+        const completedToday = item completedToday = item.completed.completedDates &&Dates && item.completedDates.includes item.completedDates.includes(getTodayString());
+        const streak = item.type === 'habit(getTodayString());
+        const streak = item.type === 'habit' ?' calcStre ? calcStreak(itemak(item) :) : null null;
+        return;
+        return `
+          `
+          <div <div class=" class="itemitem">
+           ">
+            <div class <div class="checkbox="checkbox ${completed ${completedToday ?Today ? 'checked 'checked' :' : ''}" ''}" data-id data-id="${item="${item.id}.id}">${">${completedTodaycompletedToday ? ' ? '✓'✓' : '' : ''}</div}</div>
+            <span>
+            <span class=" class="item-titleitem-title ${completed ${completedTodayToday ? ? 'done 'done' :' : ''} ''}">${">${item.titleitem.title}</span}</span>
+           >
+            ${stre ${streak !==ak !== null ? null ? `<span `<span class=" class="streakstreak-badge-badge">🔥">🔥 ${streak ${streak}</}</span>`span>` : '' : ''}
+           }
+            <span <span class=" class="delete-btndelete-btn" data" data-id="${-id="${item.iditem.id}">}">🗑🗑️</️</spanspan>
+          </>
+          </divdiv>
+        `;
+      }).join>
+        `;
+      }).join('('');
+
+      document');
+
+      document.querySelectorAll.querySelectorAll('.checkbox('.checkbox').forEach').forEach(box => {
+        box.addEventListener('click',(box => {
+        box.addEventListener('click', (e) => { toggleComplete(b (e) => { toggleComplete(box.datox.dataset.idaset.id);); });
+      });
+      document.querySelectorAll });
+      });
+      document.querySelectorAll('.delete('.delete-btn').-btn').forEach(btn =>forEach(btn => {
+        {
+        btn.addEventListener btn.addEventListener('click('click', (', (e)e) => { => { e.stop e.stopPropagationPropagation(); delete(); deleteItem(Item(btn.datbtn.dataset.idaset.id);); });
+      });
+      });
+      document });
+      document.querySelectorAll.querySelectorAll('.item('.item-title').-title').forEach(titleforEach(titleEl =>El => {
+        {
+        titleEl titleEl.addEventListener('.addEventListener('click',click', (e (e) =>) => {
+          {
+          const item const itemDivDiv = = titleEl titleEl.closest.closest('.item('.item');
+          const id');
+          const id = item = itemDiv.querySelectorDiv.querySelector('.checkbox('.checkbox').dataset').dataset.id.id;
+          const;
+          const item = item = items.find(i => items.find(i => i i.id.id === id === id);
+         );
+          if ( if (item) openModalitem) openModal(item.type(item.type, item, item);
+       );
+        });
+      });
+      });
+    });
+    }
+
+    }
+
+    function updateDate() function updateDate() {
+      {
+      const now const now = new = new Date Date();
+      document();
+      document.getElementById('.getElementById('todayDate').texttodayDate').textContent =Content = now.to now.toLocaleDateLocaleDateString('String('ar-SA', { weekday:ar-SA', { weekday: 'long 'long', year', year: ': 'numeric',numeric', month: month: 'long 'long', day', day: 'numeric' });
+    }
+
+   : 'numeric' });
+    }
+
+    document.getElementById document.getElementById('add('addBtn').Btn').addEventListeneraddEventListener('click('click', ()', () => => {
+      open {
+      openModal(currentModal(currentTab ===Tab === 'tasks 'tasks' ?' ? 'task 'task' :' : 'habit 'habit');
+   ');
+    });
+    });
+    document.querySelector document.querySelectorAll('.All('.tabtab').').forEach(tforEach(tab =>ab => {
+      {
+      tab.addEventListener tab.addEventListener('click('click', ()', () => { current => { currentTab = tabTab = tab.dataset.dataset.tab.tab; render; render();(); });
+ });
+       });
+    document });
+    document.getElementById('.getElementById('cancelModalcancelModal').addEventListener('').addEventListener('click',click', closeModal closeModal);
+   );
+    document.getElementById document.getElementById('save('saveModal').Modal').addEventListeneraddEventListener('click('click', save', saveItemItem);
+);
+    document    document.getElementById('.getElementById('modalOvermodalOverlay').lay').addEventListeneraddEventListener('click('click', (', (e)e) => { if (e.target => { if (e.target === document === document.getElementById('.getElementById('modalOvermodalOverlay')) closeModallay')) closeModal();(); });
+    document });
+    document.getElementById('.getElementById('themeTogglethemeToggle').add').addEventListener('EventListener('click',click', () => () => { settings { settings.dark.dark = !settings.d = !settings.dark;ark; saveSettings(); applySettings(); saveSettings(); applySettings(); });
+    });
+    document.getElementById document.getElementById('('settingssettingsBtn').Btn').addEventListeneraddEventListener('click('click', ()', () => { document.getElementById('theme => { document.getElementById('themeModalOverModalOverlay').lay').style.displaystyle.display = ' = 'flex';flex'; });
+    });
+    document document.getElementById.getElementById('closeThemeModal('closeThemeModal').add').addEventListener('EventListener('click',click', () => () => { document { document.getElementById('.getElementById('themeModalthemeModalOverlayOverlay').style').style.display =.display = 'none 'none';'; });
+    document });
+    document.getElementById('.getElementById('themeModalthemeModalOverlayOverlay').addEventListener('click').addEventListener('click', (e) =>', (e) => { if (e { if (e.target ===.target === document.getElementById document.getElementById('theme('themeModalOverModalOverlay')) document.getElementById('themelay')) document.getElementById('themeModalOverModalOverlay').lay').style.displaystyle.display = ' = 'none';none'; });
+    });
+    document.querySelector document.querySelectorAll('.All('.theme-dot').forEach(dtheme-dot').forEach(dot =>ot => {
+      {
+      dot.addEventListener dot.addEventListener('click('click', ()', () => { => { settings.the settings.theme =me = dot.dat dot.dataset.theaset.theme;me; saveSettings saveSettings(); apply(); applySettings();Settings(); });
+    });
+    });
+
+    });
+
+    loadData loadData();
+    updateDate();
+    updateDate();
+   ();
+    render render();
+    set();
+    setInterval(Interval(updateDateupdateDate, , 6000060000);
+ );
+  </script </script>
+</>
+</bodybody>
+</html>
+</html>
+>
